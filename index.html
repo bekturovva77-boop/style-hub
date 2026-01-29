@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleHub - Магазин модной одежды</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS стили будут здесь */
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Style<span>Hub</span></div>
+            
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="#" id="search-btn"><i class="fas fa-search"></i></a>
+                <a href="#" id="favorites-btn"><i class="fas fa-heart"></i><span class="favorites-count">2</span></a>
+                <a href="#" id="cart-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count">3</span></a>
+                <a href="#" id="user-btn"><i class="fas fa-user"></i></a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Мобильное меню -->
+        <div class="mobile-menu" id="mobile-menu">
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#" id="mobile-login-btn">Войти / Регистрация</a></li>
+            </ul>
+        </div>
+        
+        <!-- Поисковая панель -->
+        <div class="search-panel" id="search-panel">
+            <div class="container">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Поиск товаров...">
+                    <button id="search-submit"><i class="fas fa-search"></i></button>
+                    <button id="search-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Вход / Регистрация</h3>
+                <button class="modal-close" id="login-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Вход</button>
+                    <button class="auth-tab" data-tab="register">Регистрация</button>
+                </div>
+                
+                <div class="auth-form active" id="login-form">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="Введите ваш email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Пароль</label>
+                            <input type="password" id="login-password" placeholder="Введите пароль" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+                    </form>
+                </div>
+                
+                <div class="auth-form" id="register-form">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="register-name">Имя</label>
+                            <input type="text" id="register-name" placeholder="Введите ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" placeholder="Введите ваш email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Пароль</label>
+                            <input type="password" id="register-password" placeholder="Придумайте пароль" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Подтвердите пароль</label>
+                            <input type="password" id="register-confirm" placeholder="Повторите пароль" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Профиль пользователя -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Мой профиль</h3>
+                <button class="modal-close" id="profile-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-details">
+                        <h4 id="profile-name">Иван Иванов</h4>
+                        <p id="profile-email">ivan@example.com</p>
+                        <p class="profile-stats">Заказов: <span id="profile-orders">5</span></p>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-block" id="logout-btn">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главная страница -->
+    <main>
+        <!-- Герой секция с параллаксом -->
+        <section class="hero" id="home">
+            <div class="parallax-bg"></div>
+            <div class="container hero-container">
+                <div class="hero-content fade-in">
+                    <h1>Стильная одежда для каждого дня</h1>
+                    <p>Откройте для себя последние тенденции моды в нашем магазине. Качество, стиль и доступные цены.</p>
+                    <a href="#catalog" class="btn pulse">Перейти в каталог</a>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-slider" id="hero-slider">
+                        <div class="slide active">
+                            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Модная одежда">
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Стильная коллекция">
+                        </div>
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Новые поступления">
+                        </div>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Статистика -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
+                        <div class="stat-number" data-count="1250">0</div>
+                        <div class="stat-text">Товаров в каталоге</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-number" data-count="8500">0</div>
+                        <div class="stat-text">Довольных клиентов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-truck"></i></div>
+                        <div class="stat-number" data-count="99">0</div>
+                        <div class="stat-text">% доставок вовремя</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" data-count="4.8">0</div>
+                        <div class="stat-text">Средняя оценка</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="section catalog" id="catalog">
+            <div class="container">
+                <h2 class="section-title">Каталог товаров</h2>
+                
+                <!-- Фильтры и поиск -->
+                <div class="catalog-controls">
+                    <div class="search-filter">
+                        <input type="text" id="catalog-search" placeholder="Поиск по каталогу...">
+                    </div>
+                    <div class="filter-options">
+                        <select id="category-filter">
+                            <option value="all">Все категории</option>
+                            <option value="men">Мужская одежда</option>
+                            <option value="women">Женская одежда</option>
+                            <option value="kids">Детская одежда</option>
+                            <option value="accessories">Аксессуары</option>
+                        </select>
+                        <select id="price-filter">
+                            <option value="all">Любая цена</option>
+                            <option value="low">До 3000 руб.</option>
+                            <option value="medium">3000-8000 руб.</option>
+                            <option value="high">Более 8000 руб.</option>
+                        </select>
+                        <button id="sort-price" class="sort-btn">Сортировка по цене <i class="fas fa-sort"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Скелетон-загрузка -->
+                <div class="skeleton-loader" id="skeleton-loader">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+                
+                <!-- Список товаров -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Товары будут загружены через JS -->
+                </div>
+                
+                <div class="catalog-actions">
+                    <button class="btn" id="load-more">Показать еще</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="section reviews" id="reviews">
+            <div class="container">
+                <h2 class="section-title">Отзывы покупателей</h2>
+                
+                <div class="reviews-slider" id="reviews-slider">
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="review-author">
+                                    <h4>Мария Петрова</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                <p>Отличный магазин! Заказывала платье, качество превзошло ожидания. Доставка быстрая, упаковка аккуратная. Обязательно буду заказывать еще!</p>
+                            </div>
+                            <div class="review-date">15 мая 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="review-author">
+                                    <h4>Алексей Смирнов</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                <p>Покупал куртку для походов. Качество отличное, ткань прочная, швы аккуратные. Очень доволен покупкой, рекомендую!</p>
+                            </div>
+                            <div class="review-date">3 июня 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="review-author">
+                                    <h4>Екатерина Волкова</h4>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                <p>Заказывала блузку, пришла быстро. Качество хорошее, но размер немного не соответствует. В целом довольна.</p>
+                            </div>
+                            <div class="review-date">28 апреля 2023</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reviews-actions">
+                    <button class="btn" id="add-review-btn">Оставить отзыв</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Избранное -->
+        <section class="section favorites" id="favorites">
+            <div class="container">
+                <h2 class="section-title">Избранное</h2>
+                
+                <div class="favorites-grid" id="favorites-grid">
+                    <!-- Избранные товары будут загружены через JS -->
+                </div>
+                
+                <div class="favorites-empty" id="favorites-empty">
+                    <i class="fas fa-heart"></i>
+                    <h3>В избранном пока пусто</h3>
+                    <p>Добавляйте товары в избранное, нажимая на значок сердца</p>
+                    <a href="#catalog" class="btn">Перейти в каталог</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Корзина -->
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Корзина</h3>
+                <button class="cart-close" id="cart-close">&times;</button>
+            </div>
+            <div class="cart-body" id="cart-body">
+                <!-- Товары в корзине будут загружены через JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cart-total-price">0 руб.</span>
+                </div>
+                <button class="btn btn-block" id="checkout-btn">Оформить заказ</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">Style<span>Hub</span></div>
+                    <p>Магазин модной одежды для всей семьи. Качество, стиль и доступные цены.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Категории</h4>
+                    <ul>
+                        <li><a href="#">Мужская одежда</a></li>
+                        <li><a href="#">Женская одежда</a></li>
+                        <li><a href="#">Детская одежда</a></li>
+                        <li><a href="#">Аксессуары</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат и обмен</a></li>
+                        <li><a href="#">Размерная сетка</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@stylehub.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Примерная, 12</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 StyleHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подсказки -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // JavaScript код будет здесь
+    </script>
+    <script src="./index.js"></script>
+</body>
+</html>
